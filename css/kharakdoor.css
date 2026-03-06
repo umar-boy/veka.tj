@@ -1,0 +1,74 @@
+.gallery-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 0 20px;
+    gap: 40px;
+    font-family: sans-serif;
+}
+
+.gallery-info {
+    flex: 1;
+}
+
+.gallery-title {
+    color: #0056b3; /* Синий цвет как на скрине */
+    font-size: 32px;
+    margin-bottom: 40px;
+}
+
+.nav-arrows {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.arrow-btn {
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: #0056b3;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.arrow-btn:hover {
+    transform: scale(1.2);
+}
+
+.counter {
+    font-size: 18px;
+    color: #333;
+    min-width: 60px;
+    text-align: center;
+}
+
+.gallery-display {
+    flex: 2;
+}
+
+.gallery-display img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    display: block;
+}
+
+@media (max-width: 768px) {
+    .gallery-container {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .nav-arrows {
+        justify-content: center;
+        margin-bottom: 20px;
+    }
+
+    .gallery-title {
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+}

@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VEKA — Худжанд простоые окна</title>
+    <link rel="stylesheet" href="okno.css">
+    <link rel="stylesheet" href="css/kharakdoor.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@18.2.1/build/css/intlTelInput.css">
+    <link rel="stylesheet" href="css/характристка.css">
+<link rel="stylesheet" href="bootstrap-5.3.3-dist/bootstrap-5.3.3-dist/css/bootstrap.css">
+</head>
+<body>
+      
+        <div class="header-middle">
+        <div class="container">
+            <div class="logo">VEKA.tj </div>
+            <div class="header-contacts">
+                <a href="+992920000070"><div class="phone">+992 (92) 00-000-70</div></a>
+                <div class="action-buttons">
+                      <a href="https://v0-veka-calculator.vercel.app/"><button class="btn btn-calc">Калькулятор</button></a>
+                <button class="btn btn-call">Заказать звонок</button>
+                </div>
+            </div>
+        
+        </div>
+    </div>
+<div class="header-top">
+        <div class="container">
+            <div class="top-nav">
+                <span class="location" style="font-size: 25px; color:#185999">Худжанд</span>
+                <a href="index.html" >Покупателям</a>
+              <a href="#">Моя галерия</a>
+            </div>
+          <div class="social-icons">
+  <a href="https://wa.me/992990000050"><img src="images/whatsapp.png" alt="WhatsApp"></a>
+  <a href="https://www.instagram.com/farahplast.tj/#"><img src="images/social.png" alt="Instagram"></a>
+  <a href="https://www.facebook.com/profile.php?id=61559900919369"><img src="images/facebook.png" alt="Facebook"></a>
+  <a href="https://t.me/+992990000050"><img src="images/telegram.png" alt="Telegram"></a>
+</div>
+        </div>
+    </div>
+<nav class="navbar navbar-expand-lg" style="background-color:  #00ccff;;">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="index.html">Окна</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarScroll" aria-controls="navbarScroll" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarScroll">
+      <ul class="navbar-nav me-auto my-2 my-lg-0 navbar-nav-scroll" style="--bs-scroll-height: 100px;">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="door.html">Двери</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="Помощь.html">Помощь покупателю</a>
+        </li>
+    <li class="nav-item">
+          <a class="nav-link" href="где купить.html">Где купить</a>
+        </li>
+         <li class="nav-item">
+          <a class="nav-link" href="otzivpok.html">Отзывы о партнерах</a>
+        </li>
+         <li class="nav-item">
+          <a class="nav-link" href="otziv.html">Отзывы покупателя</a>
+        </li>
+           <li class="nav-item">
+          <a class="nav-link" href="about.html">О компании</a>
+        </li>
+           <li class="nav-item">
+         <a class="nav-link" href="https://v0-veka-calculator.vercel.app/">Калькулятор</a>
+        </li>
+      </ul>
+      <form class="d-flex" role="search">
+        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
+        <button class="btn btn-outline-success" type="submit">Search</button>
+      </form>
+    </div>
+  </div>
+</nav>
+ <style>
+ 
+
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap; 
+            gap: 10px;
+        }
+
+        .header-flex h2 {
+            color: #005a92;
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #005a92;
+            font-weight: bold;
+        }
+
+        .btn-nav {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #005a92;
+            cursor: pointer;
+            padding: 0 5px;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 25px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 5px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .card-content {
+            padding: 15px 0;
+        }
+
+        .card-content h3 {
+            color: #005a92;
+            font-size: 18px;
+            margin: 0 0 10px 0;
+            line-height: 1.3;
+        }
+
+        .card-content p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        @media (max-width: 1024px) {
+            .cards-grid {
+                grid-template-columns: repeat(2, 1fr); 
+            }
+        }
+
+        @media (max-width: 650px) {
+            .cards-grid {
+                grid-template-columns: 1fr; 
+            }
+            .header-flex h2 {
+                font-size: 20px;
+            }
+        }
+    :root {
+        --veka-blue: #005f9f;
+        --border-color: #e0e0e0;
+        --text-gray: #666;
+    }
+
+    .catalog-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+        font-family: Arial, sans-serif;
+    }
+
+    .catalog-title {
+        color: var(--veka-blue);
+        font-size: 28px;
+        margin-bottom: 30px;
+    }
+
+
+    .catalog-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+
+    .product-card {
+        display: flex;
+        border: 1px solid var(--border-color);
+        min-height: 300px;
+    }
+
+    .card-left {
+        flex: 1;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        border-right: 1px solid var(--border-color);
+        text-align: center;
+    }
+
+    .card-right {
+        flex: 1.5;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .product-img {
+        max-width: 100%;
+        height: auto;
+        margin-bottom: 20px;
+    }
+
+    .specs {
+        display: flex;
+        justify-content: space-around;
+        font-size: 12px;
+        color: var(--veka-blue);
+        font-weight: bold;
+    }
+
+    .specs span { display: block; color: var(--text-gray); font-weight: normal; margin-top: 4px; }
+
+    .product-name {
+        color: var(--veka-blue);
+        font-size: 20px;
+        text-transform: uppercase;
+        margin-bottom: 15px;
+    }
+
+    .product-desc {
+        font-size: 14px;
+        color: var(--text-gray);
+        line-height: 1.4;
+        flex-grow: 1;
+    }
+
+    .btn-more {
+        margin-top: 15px;
+        padding: 10px;
+        border-top: 1px solid var(--border-color);
+        text-align: center;
+        color: var(--veka-blue);
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    /* Пагинация */
+    .catalog-pagination {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+        margin-top: 40px;
+    }
+
+    .catalog-pagination button {
+        padding: 10px 25px;
+        background: var(--veka-blue);
+        color: white;
+        border: none;
+        cursor: pointer;
+        border-radius: 4px;
+    }
+
+    .catalog-pagination button:disabled {
+        background: #ccc;
+        cursor: not-allowed;
+    }
+
+    /* Адаптивность для мобильных */
+    @media (max-width: 768px) {
+        .catalog-grid {
+            grid-template-columns: 1fr;
+        }
+        .product-card {
+            flex-direction: column;
+        }
+        .card-left {
+            border-right: none;
+            border-bottom: 1px solid var(--border-color);
+        }
+    }
+        .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .products-title {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 2rem;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .product-block {
+      border-radius: 8px;
+      overflow: hidden;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .product-block img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .product-block h3 {
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+    }
+
+    .product-block ul {
+      list-style: none;
+      padding-left: 0;
+      margin: 0;
+    }
+
+    .product-block ul li {
+      margin-bottom: 5px;
+      font-size: 0.95rem;
+    }
+
+    .product-block.blue { background-color: #0055a5; color: #fff; padding: 15px; }
+    .product-block.light { background-color: #f2f2f2; color: #000; padding: 15px; }
+    .product-block.gray { background-color: #9fa5aa; color: #fff; padding: 15px; }
+
+    @media (max-width: 768px) {
+      .products-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .products-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+        .contact-card {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 100%;
+            width: 1100px;
+            margin: 20px auto;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .info-header {
+            background: #002d57;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        .info-header h2 { margin: 0; font-size: 24px; text-transform: uppercase; }
+        .info-header p { margin: 5px 0 0; opacity: 0.8; }
+        
+        .map-container {
+            width: 100%;
+            height: 450px;
+            position: relative;
+        }
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+        
+        .contact-details {
+            padding: 20px;
+            background: #fdfdfd;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            border-top: 1px solid #eee;
+        }
+        .detail-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        .detail-item strong { color: #002d57; display: block; margin-bottom: 5px; }
+        
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            padding: 20px;
+            background: #f4f4f4;
+            flex-wrap: wrap;
+        }
+        .btn {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            padding: 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .btn-call { background: #0072bc; color: white; }
+        .btn-route { background: #34a853; color: white; }
+        .btn:hover { opacity: 0.9; transform: translateY(-2px); }
+        .veka-section {
+        font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; /* Похожий на оригинал шрифт */
+        line-height: 1.6;
+        color: #333;
+        max-width: 1200px;
+        margin: 20px auto;
+        padding: 0 15px;
+        font-size: 16px;
+    }
+
+    .veka-section p {
+        margin-bottom: 25px; /* Отступы между абзацами как на фото */
+        font-weight: 400;
+    }
+
+    /* Стиль для ссылок */
+    .veka-section a {
+        color: #0076bd; /* Фирменный синий цвет VEKA */
+        text-decoration: none;
+        border-bottom: 1px solid transparent;
+        transition: border-bottom 0.3s ease;
+    }
+
+    .veka-section a:hover {
+        border-bottom: 1px solid #0076bd;
+    }
+
+    /* Акцент на Худжанд и Таджикистан */
+    .highlight {
+        font-weight: 600;
+    }
+    </style>
+<br>
+<div style="font-family: 'Segoe UI', Roboto, sans-serif; max-width: 1100px; margin: 20px auto; padding: 10px;">
+    
+    <h2 style="color: #0072bc; font-size: 26px; font-weight: bold; margin-bottom: 20px; line-height: 1.2;">
+        Где купить пластиковые окна VEKA в Худжанде
+    </h2>
+
+    <div style="display: flex; gap: 15px; flex-wrap: wrap; margin-bottom: 20px;">
+        
+        <div style="background-color: #f1f4f6; padding: 20px; flex: 1; min-width: 280px; display: flex; justify-content: space-between; align-items: center; border-radius: 4px;">
+            <span style="font-size: 16px; font-weight: bold;">Ваш город — Худжанд?</span>
+            <button style="background: #fff; border: 1px solid #0072bc; color: #0072bc; padding: 8px 12px; cursor: pointer; font-size: 13px; font-weight: 600;">
+                Выбрать другой
+            </button>
+        </div>
+
+        <div style="background-color: #f1f4f6; padding: 20px; flex: 1; min-width: 280px; display: flex; align-items: center; gap: 15px; border-radius: 4px;">
+            <div style="background: #002d57; color: #fff; padding: 10px; font-weight: bold; border-radius: 4px; font-size: 14px;">VEKA</div>
+            <div>
+                <div style="font-weight: bold; font-size: 16px; color: #002d57;">Маркет окон в  Сырдаринский улыца</div>
+                <div style="font-size: 13px; color: #666;">Худжанд, улыца Сырдаринский улыца ориентир: Автодром</div>
+            </div>
+        </div>
+
+    </div>
+
+
+</head>
+<body>
+
+<div class="contact-card">
+    <div class="info-header">
+        <h2>VEKA PLAST</h2>
+        <p>Маркет окон в  улыца Сырдаринский улыца ориентир: Автодром</p>
+    </div>
+
+    <div class="map-container">
+        <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1512.2476535544778!2d69.6644211!3d40.3061541!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38b0b38eb72c93dd%3A0x6cbdbe3f47cfbd2c!2sVEKA%20PLAST!5e0!3m2!1sru!2stj!4v1710000000000!5m2!1sru!2stj" 
+            allowfullscreen="" 
+            loading="lazy">
+        </iframe>
+    </div>
+
+    <div class="contact-details">
+        <div class="detail-item">
+            <div>
+                <strong>📍 Наш адрес</strong>
+                Худжанд,  улыца Сырдаринский  (ориентир: Автодром  и АЗС PVP)
+            </div>
+        </div>
+        <div class="detail-item">
+            <div>
+                <strong>⏰ График работы</strong>
+                Пн-Сб: 08:00 – 18:00<br>
+                Вс: Выходной
+            </div>
+        </div>
+        <div class="detail-item">
+            <div>
+                <strong>📞 Контакты</strong>
+                Тел: +992 92 000 0070<br>
+                WhatsApp доступен
+            </div>
+        </div>
+    </div>
+
+    <div class="btn-group">
+        <a href="tel:+992920000070" class="btn btn-call">Позвонить прямо сейчас</a>
+        <a href="https://www.google.com/maps/dir/?api=1&destination=40.3061541,69.6644211" target="_blank" class="btn btn-route">Проложить маршрут</a>
+    </div>
+</div>
+
+</div>
+<br>
+<div class="veka-section">
+    <p>
+        Компания VEKA — производитель металлопластикового профиля для окон, балконного остекления, входных и межкомнатных дверей. 
+        Мы предлагаем современные решения для комфорта и практичные идеи для ремонта любых помещений.
+    </p>
+
+    <p>
+        Мы работаем на всей территории <span class="highlight">Таджикистана</span> и продаем качественный профиль лучшим производителям окон. 
+        Для нас важно, чтобы профиль VEKA использовали добросовестные компании, которые изготавливают окна качественно, 
+        обеспечивают профессиональный монтаж и получают положительные отзывы покупателей.
+    </p>
+
+    <p>
+        Если вы не знаете, где заказывать окна в <span class="highlight">Худжанде</span> — ознакомьтесь со списком наших партнеров 
+        в Вашем городе и вызовите мастера на замер. Советы специалистов VEKA, опубликованные в 
+        <a href="#">Справочнике покупателя</a>, помогут Вам решить, какие окна поставить.
+    </p>
+
+    <p>
+        Мы будем рады, если Вы ознакомитесь с информацией по производству пластиковых окон и советами по выбору 
+        <a href="#">типа профиля</a> на нашем сайте. Наши материалы помогут Вам понять, что разница, где заказать окно, действительно есть, 
+        и от Вашего выбора зависит Ваш комфорт в будущем. Если ставить новые окна, — то с партнерами VEKA!
+    </p>
+</div>
+<br>
+   <div class="products-grid">
+
+      <div class="product-block blue">
+        <img src="images/farah.9jpg.jpg" alt="Пластиковые окна VEKA">
+        <h3>Пластиковые окна VEKA</h3>
+        <ul>
+          <li>Простое окно</li>
+          <li>Энергоэффективное окно</li>
+          <li>Окно с солнцезащитой</li>
+          <li>Окно с защитой от шума</li>
+          <li>Противовзломные окна VEKA</li>
+          <li>Панорамные окна</li>
+          <li>Арочные пластиковые окна</li>
+        </ul>
+      </div>
+
+      <div class="product-block light">
+        <img src="images/farah10.jpg.jpg" alt="Решения для загородного дома">
+        <h3>Решения для загородного дома</h3>
+        <ul>
+          <li>Панорамные двери</li>
+          <li>Раздвижные окна для веранды и террасы</li>
+          <li>E-Slide</li>
+          <li>Окно для коттеджа</li>
+          <li>Входная дверь</li>
+          <li>Подъёмно-раздвижные двери VEKAMOTION</li>
+        </ul>
+      </div>
+
+      <div class="product-block gray">
+        <img src="images/farah14.jpg.jpg" alt="Пластиковые двери VEKA">
+        <h3>Пластиковые двери VEKA</h3>
+        <ul>
+          <li>Панорамные двери</li>
+          <li>Раздвижные окна для террасы</li>
+          <li>E-Slide</li>
+          <li>Входная дверь</li>
+          <li>Балконные двери</li>
+        </ul>
+      </div>
+
+      <div class="product-block blue">
+        <img src="images/farah15.jpg.jpg" alt="Остекление балконов и лоджий">
+        <h3>Остекление балконов и лоджий</h3>
+        <ul>
+          <li>Холодное раздвижное остекление</li>
+          <li>Французские окна</li>
+          <li>Остекление террасы</li>
+          <li>Тёплое остекление балконов</li>
+          <li>Остекление с раздвижными створками</li>
+        </ul>
+      </div>
+
+      <div class="product-block light">
+        <h3>Комплектующие</h3>
+        <ul>
+          <li>Профильные системы VEKA</li>
+          <li>Профильные системы WHS by VEKA</li>
+          <li>Ламинация пластиковых окон</li>
+          <li>Фурнитура</li>
+        </ul>
+      </div>
+
+    </div>
+    <br>
+    <section class="offers">
+
+  <div class="offers-header">
+    <h2>Предложения VEKA для покупателей</h2>
+    <p>
+      Воспользуйтесь нашими сервисами, чтобы рассчитать стоимость товаров,
+      найти подходящее решение или узнать больше о продукции компании VEKA.
+    </p>
+  </div>
+  <div class="offers-grid">
+    <div class="offer big">
+      <div class="offer-text">
+        <h3>Калькулятор</h3>
+        <p>
+          Знаете нужный тип товара и размеры? Рассчитайте
+          самостоятельно стоимость своего заказа с помощью
+          нашего калькулятора.
+        </p>
+        <button class="btn-white">Рассчитать стоимость</button>
+      </div>
+      <img src="images/calculator.png" alt="Калькулятор">
+    </div>
+
+    <div class="offer small">
+      <h3>Справочник покупателя</h3>
+      <p>
+        Хотите больше полезной информации?
+        Ознакомьтесь с нашими статьями и видео
+        о пластиковых окнах.
+      </p>
+      <button class="btn-blue">Читать статьи</button>
+    </div>
+
+    <div class="offer small help">
+      <div>
+        <h3>Помощь в выборе</h3>
+        <p>
+          Не можете определиться с нужным решением?
+          Пройдите простой онлайн-тест и мы подберём
+          лучшие варианты.
+        </p>
+        <button class="btn-blue">Пройти тест</button>
+      </div>
+      <img src="images/24.png" alt="">
+    </div>
+
+  </div>
+  <div class="catalog-container">
+    <h2 class="catalog-title">Комплектующие</h2>
+    
+    <div id="catalog-grid" class="catalog-grid">
+        </div>
+
+
+</div>
+</section>
+<br>
+<div class="container">
+    <div class="header-row">
+   
+
+<div class="section-container">
+        <div class="header-flex">
+            <h2>Рекомендованные статьи</h2>
+            <div class="controls">
+                <button class="btn-nav" id="pBtn">←</button>
+                <span id="pInd">1/1</span>
+                <button class="btn-nav" id="nBtn">→</button>
+            </div>
+        </div>
+
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-img" style="background-image: url('image/ofis.png');"></div>
+                <div class="card-content">
+                    <h3>Как обустроить современный офис в Душанбе?</h3>
+                    <p>Экономия на остеклении — это выбор энергосберегающих технологий для офисов в Таджикистане.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img" style="background-image: url('image/ofis1.png');"></div>
+                <div class="card-content">
+                    <h3>Профили для бизнес-центров Таджикистана</h3>
+                    <p>Монолитные здания в Худжанде и столице требуют окон, которые лучше держат прохладу летом.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img" style="background-image: url('image/ofis3.png');"></div>
+                <div class="card-content">
+                    <h3>Замена стеклопакета в новостройках Душанбе</h3>
+                    <p>Инструкция для жителей новых ЖК: как проверить герметичность окон своими руками.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+   <footer class="main-footer">
+    <div class="footer-top-bar">
+        <div class="footer-container">
+            <span class="logo-text">VEKA — ведущий мировой производитель оконных систем</span>
+           <div class="social-icons">
+  <a href="https://wa.me/992990000050"><img src="images/whatsapp.png" alt="WhatsApp"></a>
+  <a href="https://www.instagram.com/farahplast.tj/#"><img src="images/social.png" alt="Instagram"></a>
+  <a href="https://www.facebook.com/profile.php?id=61559900919369"><img src="images/facebook.png" alt="Facebook"></a>
+  <a href="https://t.me/+992990000050"><img src="images/telegram.png" alt="Telegram"></a>
+</div>
+        </div>
+    </div>
+
+    <div class="footer-container footer-content">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Окна</h4>
+                <ul>
+                    <li><a href="характристкаwindow.html">Простое окно</a></li>
+                    <li><a href="характристкаwindow.html">Энергоэффективное окно</a></li>
+                    <li><a href="характристкаwindow.html">Окно с солнцезащитой</a></li>
+                    <li><a href="характристкаwindow.html">Цветные пластиковые окна</a></li>
+                </ul>
+                <h4 class="mt-20">Комплектующие</h4>
+                <ul>
+                    <li><a href="#">Профильные системы VEKA</a></li>
+                    <li><a href="#">Фурнитура</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                         <h4 class="mt-20">Помощь покупателю</h4>
+                <ul>
+                    <li>  <a href="https://v0-veka-calculator.vercel.app/">Калькулятор</a></li>
+                    <li><a href="где купить.html">Где купить в Худжанде</a></li>
+                    <li><a href="otzivpok.html">Отзывы о партнерах</a></li>
+                     <li><a href="otziv.html">Отзывы покупателя</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Двери</h4>
+                <ul>
+                    <li><a href="kharakdoor.html">Входные двери</a></li>
+                    <li><a href="kharakdoor.html">Панорамные двери</a></li>
+                    <li><a href="kharakdoor.html">Порталы</a></li>
+                </ul>
+                <h4 class="mt-20">Где купить</h4>
+                <ul>
+                    <li><a href="где купить.html">Худжанд</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>О компании</h4>
+                <ul>
+                    <li><a href="about.html">Производство</a></li>
+                    <li><a href="about.html">Карьера</a></li>
+                    <li><a href="conatct.html">Контакты</a></li>
+                </ul>
+                <div class="contact-info">
+                    <a href="tel:+992920000070" class="phone">+992 (92) 000-00-70 <br>+992 (92)0000050 </a>
+                    <p class="sub-text">Круглосуточно, бесплатно</p>
+                    <button class="callback-btn">Заказать звонок</button>
+                   <p class="city-name">г. Худжанд</p>
+                   <p class="address">30-й микрорайон, рядом с Автодромом</p>
+                </div>
+            </div>
+        </div>
+     <div class="footer-bottom">
+        <div class="footer-container">
+            <p style="margin-left: 520px;  font-weight: bold; font-size: 15px;">© 2026 VEKA.tj</p>
+            <div class="bottom-links">
+                <a href="index.html " style="font-weight: bold; font-size: 15px;">Все сайты компании</a>
+                <a href="где купить.html"  style="font-weight: bold; font-size: 15px;">Карта сайта</a>
+                <a href="index.html"><button>↑</button></a>
+            </div>
+        </div>
+    </div>
+</footer>
+    </div>
+    <script src="bootstrap-5.3.3-dist/bootstrap-5.3.3-dist/js/bootstrap.js"></script>
+<script src="js/gde kupit.js"></script>
+</body>
+</html>

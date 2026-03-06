@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VEKA — Худжанд простоые окна</title>
+    <link rel="stylesheet" href="okno.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@18.2.1/build/css/intlTelInput.css">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+</head>
+<body>
+
+
+        <div class="header-middle">
+        <div class="container">
+            <div class="logo">VEKA.tj </div>
+            <div class="header-contacts">
+                <a href="+992920000070"><div class="phone">+992 (92) 00-000-70</div></a>
+                <div class="action-buttons">
+                      <a href="https://v0-veka-calculator.vercel.app/"><button class="btn btn-calc">Калькулятор</button></a>
+                <button class="btn btn-call">Заказать звонок</button>
+                </div>
+            </div>
+        
+        </div>
+    </div>
+<div class="header-top">
+        <div class="container">
+            <div class="top-nav">
+                <span class="location" style="font-size: 25px; color:#185999">Худжанд</span>
+                <a href="index.html" >Покупателям</a>
+                <a href="#">Моя галерия</a>
+        
+            </div>
+          <div class="social-icons">
+  <a href="https://wa.me/992990000050"><img src="images/whatsapp.png" alt="WhatsApp"></a>
+  <a href="https://www.instagram.com/farahplast.tj/#"><img src="images/social.png" alt="Instagram"></a>
+  <a href="https://www.facebook.com/profile.php?id=61559900919369"><img src="images/facebook.png" alt="Facebook"></a>
+  <a href="https://t.me/+992990000050"><img src="images/telegram.png" alt="Telegram"></a>
+</div>
+        </div>
+    </div>
+<nav class="navbar navbar-expand-lg" style="background-color:  #00ccff;;">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="index.html">Окна</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarScroll" aria-controls="navbarScroll" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarScroll">
+      <ul class="navbar-nav me-auto my-2 my-lg-0 navbar-nav-scroll" style="--bs-scroll-height: 100px;">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="door.html">Двери</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="Помощь.html">Помощь покупателю</a>
+        </li>
+    <li class="nav-item">
+          <a class="nav-link" href="где купить.html">Где купить</a>
+        </li>
+         <li class="nav-item">
+          <a class="nav-link" href="otzivpok.html">Отзывы о партнерах</a>
+        </li>
+         <li class="nav-item">
+          <a class="nav-link" href="otziv.html">Отзывы покупателя</a>
+         </li>
+           <li class="nav-item">
+          <a class="nav-link" href="https://v0-veka-calculator.vercel.app/">Калькулятор</a>
+        </li>
+           </li>
+           <li class="nav-item">
+          <a class="nav-link" href="https://v0-veka-calculator.vercel.app/">О компании</a>
+        </li>
+      </ul>
+      <form class="d-flex" role="search">
+        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
+        <button class="btn btn-outline-success" type="submit">Search</button>
+      </form>
+    </div>
+  </div>
+</nav>
+<style>
+    :root {
+    --veka-blue: #0055a5;
+    --text-gray: #e0e0e0;
+}
+
+.hero-veka {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+
+.bg-image-container {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+}
+
+.main-bg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.6);
+}
+
+.blue-tint {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(0,0,0,0.8) 0%, rgba(0,85,165,0.2) 100%);
+}
+
+.content-wrapper {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 50px;
+    width: 100%;
+}
+
+.breadcrumb {
+    color: var(--text-gray);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 60px;
+}
+
+.main-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.title {
+    font-size: 80px;
+    color: #fff;
+    font-weight: 800;
+    margin-bottom: 30px;
+    line-height: 1;
+}
+
+.description {
+    font-size: 18px;
+    color: var(--text-gray);
+    line-height: 1.6;
+    max-width: 550px;
+    margin-bottom: 50px;
+}
+
+.actions {
+    display: flex;
+    gap: 15px;
+}
+
+.btn-veka {
+    background: #fff;
+    color: var(--veka-blue);
+    text-decoration: none;
+    padding: 18px 35px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: bold;
+    font-size: 14px;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+.btn-veka:hover {
+    background: var(--veka-blue);
+    color: #fff;
+}
+
+.veka-rhombus {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.veka-rhombus img {
+    max-width: 300px;
+    opacity: 0.9;
+}
+
+@media (max-width: 1024px) {
+    .main-grid { grid-template-columns: 1fr; }
+    .logo-side { display: none; } 
+    .title { font-size: 50px; }
+}
+/*---------------------------------------------------------------------------------------*/
+.veka-tajikistan {
+    background-color: #0066b3; /* Фирменный синий цвет */
+    color: white;
+    padding: 60px 20px;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.admin-box {
+    position: relative;
+    z-index: 9999; /* Выводит админку на самый передний план */
+}
+
+.section-title {
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+.intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 50px;
+    line-height: 1.6;
+    font-size: 15px;
+}
+
+/* Карта и Таймлайн */
+.map-timeline-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    position: relative;
+}
+
+.map-wrapper {
+    flex: 1;
+    position: relative;
+    min-width: 300px;
+}
+
+.map-image {
+    width: 100%;
+    height: auto;
+    opacity: 0.6;
+}
+
+/* Точка на карте (Худжанд) */
+.marker {
+    position: absolute;
+    top: 25%; /* Отрегулируйте под вашу картинку карты */
+    left: 20%;
+}
+
+.marker::before {
+    content: '';
+    display: block;
+    width: 12px;
+    height: 12px;
+    background: white;
+    transform: rotate(45deg);
+    border: 2px solid #0066b3;
+}
+
+.marker-label {
+    position: absolute;
+    top: -25px;
+    left: -20px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* Таймлайн */
+.timeline {
+    flex: 0 0 350px;
+}
+
+.timeline-item {
+    border-top: 2px solid rgba(255,255,255,0.3);
+    padding-top: 20px;
+    margin-bottom: 30px;
+}
+
+.year {
+    font-size: 48px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.event {
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+
+@media (max-width: 850px) {
+    .intro-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .map-timeline-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .timeline {
+        flex: 1 1 auto;
+        width: 100%;
+    }
+
+    .marker {
+        display: none;
+    }
+}
+/*========================================================================================================*/
+.main-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px; /* Расстояние между блоками, чтобы не липли */
+        }
+
+        /* Стиль для заголовков H1 */
+        h1 {
+            font-size: 28px;
+            text-align: center;
+            text-transform: uppercase;
+            color: #1a1a1a;
+            border-bottom: 3px solid #d4af37;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+        }
+
+        /* Стиль для SPAN (текстовых блоков) */
+        .text-block {
+            display: block;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        .gold-span {
+            color: #d4af37;
+            font-weight: bold;
+            font-size: 22px;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        /* Кнопка Новости */
+        .news-btn {
+            background: #d4af37;
+            color: #000;
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            border: none;
+            width: 100%;
+        }
+        .news-btn span {
+            font-weight: bold;
+            font-size: 20px;
+            text-transform: uppercase;
+        }
+        .news-btn:hover { background: #b8962e; transform: scale(1.02); }
+
+        /* Блок с логотипом и фото */
+        .photo-area {
+            background: #fff;
+            border: 3px dashed #d4af37;
+            height: 350px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        /* Контакты (Нижний черный блок) */
+        .contact-footer {
+            background: #1a1a1a;
+            color: #fff;
+            padding: 40px 20px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        .contact-footer h1 { color: #d4af37; border-bottom: none; font-size: 35px; }
+        .contact-footer span { display: block; margin-top: 15px; font-size: 18px; }
+        .phone-number {
+            font-size: 40px;
+            color: #d4af37;
+            font-weight: bold;
+            text-decoration: none;
+            display: block;
+            margin: 20px 0;
+        }
+
+        .social-box span {
+            display: inline-block;
+            margin: 0 10px;
+            border-bottom: 1px solid #d4af37;
+            cursor: pointer;
+        }
+/*=====================================================================================================================*/
+:root {
+            --gold: #d4af37;
+            --dark: #1a1a1a;
+            --light-gray: #f9f9f9;
+            --veka-blue: #005596;
+        }
+
+        .veka-container {
+            max-width: 800px;
+            width: 100%;
+        }
+
+        .faq-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            overflow: hidden;
+            border-left: 5px solid var(--veka-blue);
+            transition: transform 0.3s ease;
+        }
+
+        .faq-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .text-block {
+            padding: 25px;
+        }
+
+        .gold-span {
+            display: inline-block;
+            color: var(--gold);
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 1.5px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid var(--gold);
+        }
+
+        h2 {
+            margin: 10px 0;
+            color: var(--dark);
+            font-size: 22px;
+            line-height: 1.3;
+        }
+
+        .answer {
+            color: #555;
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        .highlight {
+            color: var(--veka-blue);
+            font-weight: 600;
+        }
+
+    
+        @media (max-width: 600px) {
+            h2 { font-size: 18px; }
+            .answer { font-size: 14px; }
+            .text-block { padding: 15px; }
+        }
+    </style>
+<section class="hero-veka">
+    <div class="bg-image-container">
+        <img src="img/30.png" alt="Factory" class="main-bg">
+        <div class="blue-tint"></div>
+    </div>
+<br>
+    <div class="content-wrapper">
+        <nav class="breadcrumb">
+            <a href="index.html">Главная</a> <span>/</span> <a href="about.html">О компании VEKA</a>
+        </nav>
+
+        <div class="main-grid">
+            <div class="text-side">
+                <h1 class="title">О компании</h1>
+                <p class="description">
+                   VEKA ТЧ — первый официальный партнёр VEKA в Таджикистане. 
+                   Мы предлагаем современные оконные и дверные системы из 
+                   высококачественного ПВХ, соответствующие международным стандартам качества. 
+                   Надёжность, энергоэффективность и профессиональный сервис — основа нашей работы.
+                </p>
+                <div class="actions">
+                    <a href="#" class="btn-veka">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20 6h-4V4c0-1.1-.9-2-2-2h-4c-1.1 0-2 .9-2 2v2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zM10 4h4v2h-4V4z"/></svg>
+                        Карьера
+                    </a>
+                    <a href="#" class="btn-veka">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.5 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg>
+                        Производство
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<hr>
+<section class="veka-tajikistan">
+    <div class="container">
+        <div class="header-block">
+            <h2 class="section-title">VEKA в Таджикистане</h2>
+            <div class="intro-grid">
+                <p>VEKA тч стала важным партнером в строительном секторе Таджикистана, предлагая современные европейские технологии экструзии. Первый официальный проект и представительство начали свою работу, чтобы обеспечить регион высококачественными оконными системами.</p>
+                <p>В 2020 году произошло знаковое событие — открытие первого объекта в Худжанде, что заложило фундамент для развития бренда во всей Согдийской области и за её пределами.</p>
+            </div>
+        </div>
+
+        <div class="map-timeline-container">
+            <div class="map-wrapper">
+                <img src="img/31.png" alt="Карта Таджикистана" class="map-image">
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="year">2020</div>
+                    <div class="event">Открыто первое представительство VEKA в Таджикистане (г. Худжанд, Согдийская область)</div>
+                </div>
+                </div>
+        </div>
+    </div>
+</section>
+<hr>
+<br>
+
+<div class="main-container">
+
+   <a href="12.html"><button class="news-btn">
+        <span>Нажми мне: Новости о компании</span>
+    </button></a> 
+
+   <div class="photo-area">
+        <h1>ЛОГО ФАРАХ СОХТМОН</h1>
+        <span><img src="img/Gemini_Generated_Image_ugh4xough4xough4.png" alt="" style="width: 40%;  "></span>
+    </div>
+ <div class="veka-container">
+
+    <div class="faq-card">
+        <div class="text-block">
+            <span class="gold-span">✅ ВОПРОС О ПРОЧНОСТИ</span>
+            <h2>Почему окна VEKA не гнутся со временем?</h2>
+            <div class="answer">
+                Внутри каждого профиля VEKA установлено <span class="highlight">замкнутое стальное армирование</span>. Это мощный «скелет» окна, который удерживает форму даже при сильной жаре и ветре в Таджикистане. Ваше окно никогда не провиснет!
+            </div>
+        </div>
+    </div>
+
+    <div class="faq-card">
+        <div class="text-block">
+            <span class="gold-span">✅ ВОПРОС О ЦВЕТЕ</span>
+            <h2>Пожелтеет ли белый пластик через 5 лет?</h2>
+            <div class="answer">
+                Исключено. Мы используем уникальную рецептуру полимера. Пластик VEKA устойчив к ультрафиолету: он <span class="highlight">не желтеет и не трескается</span>, сохраняя благородный матовый блеск на десятилетия.
+            </div>
+        </div>
+    </div>
+
+    <div class="faq-card">
+        <div class="text-block">
+            <span class="gold-span">✅ ВОПРОС О ТИШИНЕ</span>
+            <h2>Защитит ли VEKA от шума с улицы?</h2>
+            <div class="answer">
+                Благодаря <span class="highlight">толщине стенок класса «А» (3 мм)</span> и двухконтурному уплотнителю, окна VEKA гасят до 90% уличного шума. Дома будет тишина, даже если вы живете у главной дороги.
+            </div>
+        </div>
+    </div>
+
+</div>
+
+    <div class="photo-area">
+        <h1>ФАРАХ СОХТМОН</h1>
+        <span><img src="img/photo_2026-02-26_13-10-56.jpg" alt="" style="width: 30%;"></span>
+    </div>
+
+
+
+    <footer class="main-footer">
+    <div class="footer-top-bar">
+        <div class="footer-container">
+            <span class="logo-text">VEKA — ведущий мировой производитель оконных систем</span>
+           <div class="social-icons">
+  <a href="https://wa.me/992990000050"><img src="images/whatsapp.png" alt="WhatsApp"></a>
+  <a href="https://www.instagram.com/farahplast.tj/#"><img src="images/social.png" alt="Instagram"></a>
+  <a href="https://www.facebook.com/profile.php?id=61559900919369"><img src="images/facebook.png" alt="Facebook"></a>
+  <a href="https://t.me/+992990000050"><img src="images/telegram.png" alt="Telegram"></a>
+</div>
+        </div>
+    </div>
+
+    <div class="footer-container footer-content">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Окна</h4>
+                <ul>
+                    <li><a href="характристкаwindow.html">Простое окно</a></li>
+                    <li><a href="характристкаwindow.html">Энергоэффективное окно</a></li>
+                    <li><a href="характристкаwindow.html">Окно с солнцезащитой</a></li>
+                    <li><a href="характристкаwindow.html">Цветные пластиковые окна</a></li>
+                </ul>
+                <h4 class="mt-20">Комплектующие</h4>
+                <ul>
+                    <li><a href="#">Профильные системы VEKA</a></li>
+                    <li><a href="#">Фурнитура</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4 class="mt-20">Помощь покупателю</h4>
+                <ul>
+                    <li>  <a href="https://v0-veka-calculator.vercel.app/">Калькулятор</a></li>
+                    <li><a href="где купить.html">Где купить в Худжанде</a></li>
+                    <li><a href="otzivpok.html">Отзывы о партнерах</a></li>
+                    <li><a href="otziv.html">Отзывы покупателя</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Двери</h4>
+                <ul>
+                    <li><a href="kharakdoor.html">Входные двери</a></li>
+                    <li><a href="kharakdoor.html">Панорамные двери</a></li>
+                    <li><a href="kharakdoor.html">Порталы</a></li>
+                </ul>
+                <h4 class="mt-20">Где купить</h4>
+                <ul>
+                    <li><a href="где купить.html">Худжанд</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>О компании</h4>
+                <ul>
+                    <li><a href="about.html">Производство</a></li>
+                    <li><a href="about.html">Карьера</a></li>
+                    <li><a href="conatct.html">Контакты</a></li>
+                </ul>
+                <div class="contact-info">
+                    <a href="tel:+992920000070" class="phone">+992 (92) 000-00-70 <br>+992 (92)0000050 </a>
+                    <p class="sub-text">Круглосуточно, бесплатно</p>
+                    <button class="callback-btn">Заказать звонок</button>
+                   <p class="city-name">г. Худжанд</p>
+                   <p class="address">30-й микрорайон, рядом с Автодромом</p>
+                </div>
+            </div>
+        </div>
+     <div class="footer-bottom">
+        <div class="footer-container">
+            <p style="margin-left: 520px;  font-weight: bold; font-size: 15px;">© 2026 VEKA.tj</p>
+            <div class="bottom-links">
+                <a href="index.html " style="font-weight: bold; font-size: 15px;">Все сайты компании</a>
+                <a href="contact.html"  style="font-weight: bold; font-size: 15px;">Карта сайта</a>
+            </div>
+        </div>
+    </div>
+</footer>
+<script>
+    const firebaseConfig = {
+        apiKey: "AIzaSyCvJ970olQeEfxNVtXY1hBjbTJW3xMMDcU",
+        databaseURL: "https://vekasupport-default-rtdb.firebaseio.com/",
+        projectId: "vekasupport",
+        appId: "1:576399597:web:7b7cd4b63fe88c1b1f44e4"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    let allNews = [];
+    let currentPage = 0;
+    const newsPerPage = 6; // Сколько новостей показывать на одной странице (кратно 3)
+
+    // ЗАГРУЗКА НОВОСТЕЙ
+    db.ref('news').on('value', (snapshot) => {
+        const data = snapshot.val();
+        allNews = [];
+        if (data) {
+            for (let id in data) {
+                allNews.push(data[id]);
+            }
+            allNews.reverse(); // Чтобы новые были первыми
+            renderNews();
+        } else {
+            document.getElementById('news-container').innerHTML = "Новостей нет.";
+        }
+    });
+
+    // ФУНКЦИЯ ОТРИСОВКИ СТРАНИЦЫ
+    function renderNews() {
+        const container = document.getElementById('news-container');
+        const start = currentPage * newsPerPage;
+        const end = start + newsPerPage;
+        const currentItems = allNews.slice(start, end);
+
+        let html = '';
+        currentItems.forEach(item => {
+            html += `
+                <div class="news-item">
+                    <img src="${item.img || 'https://via.placeholder.com/300'}" alt="img">
+                    <h3>${item.title}</h3>
+                    <p>${item.text}</p>
+                </div>`;
+        });
+        container.innerHTML = html;
+
+        // Управление кнопками
+        document.getElementById('prev-btn').disabled = (currentPage === 0);
+        document.getElementById('next-btn').disabled = (end >= allNews.length);
+    }
+
+    // КНОПКИ НАЗАД / ДАЛЕЕ
+    document.getElementById('next-btn').onclick = () => { currentPage++; renderNews(); };
+    document.getElementById('prev-btn').onclick = () => { currentPage--; renderNews(); };
+
+    // ОТПРАВКА НОВОЙ НОВОСТИ
+    document.getElementById('send-btn').onclick = function() {
+        const title = document.getElementById('n-title').value;
+        const img = document.getElementById('n-img').value;
+        const text = document.getElementById('n-text').value;
+
+        if (title && text) {
+            db.ref('news').push({ title, img, text })
+            .then(() => {
+                alert("Опубликовано!");
+                document.getElementById('n-title').value = '';
+                document.getElementById('n-img').value = '';
+                document.getElementById('n-text').value = '';
+                currentPage = 0; // Возвращаемся на первую страницу, чтобы увидеть новую новость
+            });
+        } else {
+            alert("Заполни поля!");
+        }
+    };
+</script>
+<script src="bootstrap-5.3.3-dist/bootstrap-5.3.3-dist/js/bootstrap.js"></script>
+</body>
+</html>

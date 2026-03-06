@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VEKA — Худжанд простоые окна</title>
+    <link rel="stylesheet" href="okno.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@18.2.1/build/css/intlTelInput.css">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+</head>
+<body>
+<style>
+.contact-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 20px;
+}
+
+.contact-info {
+    flex: 1 1 400px; 
+}
+
+.contact-map {
+    flex: 1 1 500px; 
+    min-height: 450px; 
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+}
+.contact-map iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block; 
+}
+
+.map-placeholder, .map-container {
+    width: 100%;
+    height: 100%;
+}
+
+.contact-info h2 {
+    color: #005495; 
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+}
+
+.info-group {
+    margin-bottom: 20px;
+}
+
+.note {
+    font-size: 0.85em;
+    font-style: italic;
+    color: #666;
+}
+
+.map-placeholder {
+    width: 100%;
+    height: 100%;
+    background: #e0e0e0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+
+@media (max-width: 768px) {
+    .contact-container {
+        flex-direction: column;
+    }
+    .contact-map {
+        order: -1; 
+        min-height: 250px;
+    }
+}
+</style>
+        <div class="header-middle">
+        <div class="container">
+            <div class="logo">VEKA.tj </div>
+            <div class="header-contacts">
+                <a href="+992920000070"><div class="phone">+992 (92) 00-000-70</div></a>
+                <div class="action-buttons">
+                    <a href="https://v0-veka-calculator.vercel.app/"><button class="btn btn-calc">Калькулятор</button></a>
+                <button class="btn btn-call">Заказать звонок</button>
+                </div>
+            </div>
+        
+        </div>
+    </div>
+<div class="header-top">
+        <div class="container">
+            <div class="top-nav">
+                <span class="location" style="font-size: 25px; color:#185999">Худжанд</span>
+                <a href="index.html" >Покупателям</a>
+            <a href="#">Моя галерия</a>
+            </div>
+          <div class="social-icons">
+  <a href="https://wa.me/992990000050"><img src="images/whatsapp.png" alt="WhatsApp"></a>
+  <a href="https://www.instagram.com/farahplast.tj/#"><img src="images/social.png" alt="Instagram"></a>
+  <a href="https://www.facebook.com/profile.php?id=61559900919369"><img src="images/facebook.png" alt="Facebook"></a>
+  <a href="https://t.me/+992990000050"><img src="images/telegram.png" alt="Telegram"></a>
+</div>
+        </div>
+    </div>
+<nav class="navbar navbar-expand-lg" style="background-color:  #00ccff;;">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="index.html">Окна</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarScroll" aria-controls="navbarScroll" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarScroll">
+      <ul class="navbar-nav me-auto my-2 my-lg-0 navbar-nav-scroll" style="--bs-scroll-height: 100px;">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="door.html">Двери</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="Помощь.html">Помощь покупателю</a>
+        </li>
+    <li class="nav-item">
+          <a class="nav-link" href="где купить.html">Где купить</a>
+        </li>
+         <li class="nav-item">
+          <a class="nav-link" href="otzivpok.html">Отзывы о партнерах</a>
+        </li>
+         <li class="nav-item">
+          <a class="nav-link" href="otziv.html">Отзывы покупателя</a>
+        </li>
+           <li class="nav-item">
+          <a class="nav-link" href="about.html">О компании</a>
+        </li>
+           <li class="nav-item">
+          <a class="nav-link" href="https://v0-veka-calculator.vercel.app/">О компании</a>
+        </li>
+      </ul>
+
+      <form class="d-flex" role="search">
+        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
+        <button class="btn btn-outline-success" type="submit">Search</button>
+      </form>
+    </div>
+  </div>
+</nav>
+<div class="contact-container">
+   <div class="contact-container">
+    <div class="contact-info">
+        <h2>Представительство в Г.Худжанде, Республика Таджикистан</h2>
+        
+        <div class="info-group">
+            <p><strong>Адрес:</strong> Республика Таджикистан, г. Худжанд,  улыца Сырдаринский (ориентир: Автодром и АЗС PVP)</p>
+            <p><strong>Телефон:</strong> <a href="tel:+992920000070">+992 (92) 000 00 70 <br>+992 (99) 000 00 50</a></p>
+            <p class="note">* Мы работаем по всему Согдийскому региону.</p>
+        </div>
+
+        <div class="info-group">
+            <h3>Координаты GPS (Худжанд):</h3>
+            <p>Широта: 40.2833 | Долгота: 69.6167</p>
+        </div>
+
+        <div class="info-group">
+            <h3>Время работы:</h3>
+            <p>Пн-Сб: с 8:00 до 18:00 (Обед: 12:00 - 13:00)</p>
+        </div>
+
+        <div class="requisites">
+            <h3>Банковские реквизиты (TJS):</h3>
+            <p>ЗАО «Имон Интернешнл» </p>
+            <p>БИК: 350101626</p>
+            <p>Корр. счет: 20202972...</p>
+        </div>
+    </div>
+
+    <div class="contact-map">
+        <div class="map-placeholder">
+            <span>
+        <div class="map-container">
+        <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1512.2476535544778!2d69.6644211!3d40.3061541!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38b0b38eb72c93dd%3A0x6cbdbe3f47cfbd2c!2sVEKA%20PLAST!5e0!3m2!1sru!2stj!4v1710000000000!5m2!1sru!2stj" 
+            allowfullscreen="" 
+            loading="lazy">
+        </iframe>
+    </div>
+</span>
+        </div>
+    </div>
+</div>
+</div>
+    <footer class="main-footer">
+    <div class="footer-top-bar">
+        <div class="footer-container">
+            <span class="logo-text">VEKA — ведущий мировой производитель оконных систем</span>
+           <div class="social-icons">
+  <a href="https://wa.me/992990000050"><img src="images/whatsapp.png" alt="WhatsApp"></a>
+  <a href="https://www.instagram.com/farahplast.tj/#"><img src="images/social.png" alt="Instagram"></a>
+  <a href="https://www.facebook.com/profile.php?id=61559900919369"><img src="images/facebook.png" alt="Facebook"></a>
+  <a href="https://t.me/+992990000050"><img src="images/telegram.png" alt="Telegram"></a>
+</div>
+        </div>
+    </div>
+
+    <div class="footer-container footer-content">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Окна</h4>
+                <ul>
+                    <li><a href="характристкаwindow.html">Простое окно</a></li>
+                    <li><a href="характристкаwindow.html">Энергоэффективное окно</a></li>
+                    <li><a href="характристкаwindow.html">Окно с солнцезащитой</a></li>
+                    <li><a href="характристкаwindow.html">Цветные пластиковые окна</a></li>
+                </ul>
+                <h4 class="mt-20">Комплектующие</h4>
+                <ul>
+                    <li><a href="#">Профильные системы VEKA</a></li>
+                    <li><a href="#">Фурнитура</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4 class="mt-20">Помощь покупателю</h4>
+                <ul>
+                    <li>  <a href="https://v0-veka-calculator.vercel.app/">Калькулятор</a></li>
+                    <li><a href="где купить.html">Где купить в Худжанде</a></li>
+                    <li><a href="otzivpok.html">Отзывы о партнерах</a></li>
+                    <li><a href="otziv.html">Отзывы покупателя</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Двери</h4>
+                <ul>
+                    <li><a href="kharakdoor.html">Входные двери</a></li>
+                    <li><a href="kharakdoor.html">Панорамные двери</a></li>
+                    <li><a href="kharakdoor.html">Порталы</a></li>
+                </ul>
+                <h4 class="mt-20">Где купить</h4>
+                <ul>
+                    <li><a href="где купить.html">Худжанд</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>О компании</h4>
+                <ul>
+                    <li><a href="about.html">Производство</a></li>
+                    <li><a href="about.html">Карьера</a></li>
+                    <li><a href="conatct.html">Контакты</a></li>
+                </ul>
+                <div class="contact-info">
+                    <a href="tel:+992920000070" class="phone">+992 (92) 000-00-70 <br>+992 (92)0000050 </a>
+                    <p class="sub-text">Круглосуточно, бесплатно</p>
+                    <button class="callback-btn">Заказать звонок</button>
+                   <p class="city-name">г. Худжанд</p>
+                   <p class="address">30-й микрорайон, рядом с Автодромом</p>
+                </div>
+            </div>
+        </div>
+     <div class="footer-bottom">
+        <div class="footer-container">
+            <p style="margin-left: 520px;  font-weight: bold; font-size: 15px;">© 2026 VEKA.tj</p>
+            <div class="bottom-links">
+                <a href="index.html " style="font-weight: bold; font-size: 15px;">Все сайты компании</a>
+                <a href="где купить.html"  style="font-weight: bold; font-size: 15px;">Карта сайта</a>
+            </div>
+        </div>
+    </div>
+</footer>
+<script src="bootstrap-5.3.3-dist/bootstrap-5.3.3-dist/js/bootstrap.js"></script>
+<script src="js/okna.js"></script>
+</body>
+</html>

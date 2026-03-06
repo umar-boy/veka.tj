@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>VEKA - Отзывы и Обратная связь</title>
+    <link rel="stylesheet" href="css/index.css">
+    <style>
+        :root { --blue: #00569c; --bg: #f4f7f9; --white: #ffffff; --border: #ced4da; --text: #333; }
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background: var(--bg); margin: 0; padding: 20px; color: var(--text); }
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        /* Шапка */
+        .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
+        .header-top h1 { color: var(--blue); font-size: 28px; font-weight: 600; }
+        .add-review-btn { background: var(--white); border: 1px solid var(--blue); color: var(--blue); padding: 10px 20px; border-radius: 4px; text-decoration: none; font-weight: bold; transition: 0.3s; }
+        .add-review-btn:hover { background: var(--blue); color: white; }
+
+        /* Фильтр */
+        .filter-box { background: var(--white); padding: 30px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 40px; }
+        .filter-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; align-items: flex-end; }
+        .filter-item label { display: block; font-weight: 600; margin-bottom: 10px; font-size: 14px; color: #555; }
+        
+        select, input, textarea { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 4px; font-size: 14px; outline: none; transition: 0.3s; }
+        select:focus, input:focus { border-color: var(--blue); }
+
+        .btn-find { background: var(--blue); color: white; border: none; padding: 13px; cursor: pointer; border-radius: 4px; font-weight: bold; display: flex; align-items: center; justify-content: center; gap: 8px; }
+
+        /* Сетка отзывов */
+        .reviews-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 25px; }
+        .card { background: var(--white); padding: 25px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); position: relative; border: 1px solid #eee; }
+        .stars { color: #ffcc00; font-size: 20px; margin-bottom: 12px; }
+        .card h4 { margin: 0; font-size: 18px; color: #000; }
+        .card .meta { font-size: 13px; color: #999; margin: 5px 0 15px; }
+        .card p { line-height: 1.6; font-size: 15px; color: #444; }
+
+        /* Блок ОБРАТНОГО ОТВЕТА */
+        .reply-block { background: #f0f7ff; border-left: 4px solid var(--blue); padding: 15px; margin-top: 15px; border-radius: 4px; font-size: 14px; }
+        .reply-block b { color: var(--blue); display: block; margin-bottom: 5px; }
+
+        .partner-tag { display: inline-block; background: #eef4ff; color: var(--blue); padding: 5px 10px; border-radius: 4px; font-size: 12px; font-weight: bold; margin-top: 15px; }
+        .city-label { position: absolute; bottom: 20px; right: 25px; font-size: 12px; color: #bbb; font-weight: bold; }
+
+        /* Кнопки действий */
+        .actions { display: flex; gap: 10px; margin-top: 20px; border-top: 1px solid #eee; padding-top: 15px; }
+        .btn-reply { background: #28a745; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 12px; }
+        .btn-del { background: #ff4d4d; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 12px; }
+
+        /* Модальные окна */
+        .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); display: none; justify-content: center; align-items: center; z-index: 1000; }
+        .modal-content { background: #fff; padding: 35px; border-radius: 8px; width: 550px; position: relative; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-top">
+        <h1>Отзывы о партнерах</h1>
+        <a href="#" class="add-review-btn" onclick="openModal('modalAdd')">+ Добавить отзыв</a>
+    </div>
+
+    <div class="filter-box">
+        <div class="filter-grid">
+            <div class="filter-item">
+                <label>Город</label>
+                <select id="fCity">
+                    <option value="Все">Все города</option>
+                    <option value="Душанбе">Душанбе</option>
+                    <option value="Худжанд">Худжанд</option>
+                </select>
+            </div>
+            <div class="filter-item">
+                <label>Сортировка</label>
+                <select id="fSort">
+                    <option value="new">Сначала новые</option>
+                    <option value="old">Сначала старые</option>
+                </select>
+            </div>
+            <div class="filter-item">
+                <label>Партнёр</label>
+                <select id="fPartner">
+                    <option value="Все">Все компании</option>
+                    <option value="VEKA Официал">VEKA Официал</option>
+                    <option value="Окна Таджикистана">Окна Таджикистана</option>
+                </select>
+            </div>
+            <button class="btn-find" onclick="render()">🔍 Найти отзывы</button>
+        </div>
+    </div>
+
+    <div class="reviews-grid" id="reviewsGrid"></div>
+</div>
+
+<div class="modal" id="modalAdd">
+    <div class="modal-content">
+        <h2 style="margin-top:0">Оставить отзыв</h2>
+        <form id="reviewForm">
+            <div class="form-row">
+                <input type="text" id="uName" placeholder="Ваше ФИО" required>
+                <input type="tel" id="uPhone" placeholder="+992 (__) ___-__-__" required>
+            </div>
+            <div class="form-row">
+                <input type="email" id="uEmail" placeholder="Email (обязательно)" required>
+                <input type="text" id="uDate" readonly>
+            </div>
+            <div class="form-row">
+                <select id="uPartner" required>
+                    <option value="" disabled selected>Выберите компанию</option>
+                    <option value="VEKA Официал">VEKA Официал</option>
+                    <option value="Окна Таджикистана">Окна Таджикистана</option>
+                </select>
+                <select id="uCity">
+                    <option value="Душанбе">Душанбе</option>
+                    <option value="Худжанд">Худжанд</option>
+                </select>
+            </div>
+            <textarea id="uText" placeholder="Напишите ваш отзыв..." required></textarea>
+            <button type="submit" class="btn-find" style="width:100%; margin-top:15px;">Отправить отзыв</button>
+            <button type="button" onclick="closeModals()" style="width:100%; border:none; background:none; margin-top:10px; cursor:pointer; color:#999">Отмена</button>
+        </form>
+    </div>
+</div>
+
+<div class="modal" id="modalReply">
+    <div class="modal-content">
+        <h2>Обратный ответ компании</h2>
+        <textarea id="replyMsg" placeholder="Ваш официальный ответ..." style="height:120px;"></textarea>
+        <button class="btn-find" style="width:100%; margin-top:15px;" id="saveReplyBtn">Опубликовать ответ</button>
+    </div>
+</div>
+
+<script>
+    let reviews = JSON.parse(localStorage.getItem('veka_pro_db')) || [
+        {id: 1, name: "Анвар Саидов", city: "Душанбе", partner: "VEKA Официал", date: "25.02.2026", text: "Очень качественный профиль, дома стало тихо.", rating: 5, reply: "Анвар, благодарим за отзыв! Рады стараться."},
+        {id: 2, name: "Дильшод", city: "Худжанд", partner: "Окна Таджикистана", date: "24.02.2026", text: "Доставили вовремя, но установку ждали 2 дня.", rating: 4, reply: null}
+    ];
+
+    let replyTargetId = null;
+
+    function render() {
+        const grid = document.getElementById('reviewsGrid');
+        const city = document.getElementById('fCity').value;
+        const partner = document.getElementById('fPartner').value;
+        const sort = document.getElementById('fSort').value;
+
+        grid.innerHTML = '';
+
+        let filtered = reviews.filter(r => (city === 'Все' || r.city === city) && (partner === 'Все' || r.partner === partner));
+        filtered.sort((a,b) => sort === 'new' ? new Date(b.date) - new Date(a.date) : new Date(a.date) - new Date(b.date));
+
+        filtered.forEach(r => {
+            grid.innerHTML += `
+                <div class="card">
+                    <div class="stars">★★★★★</div>
+                    <h4>${r.name}</h4>
+                    <div class="meta">${r.date} | ${r.partner}</div>
+                    <p>${r.text}</p>
+                    
+                    ${r.reply ? `<div class="reply-block"><b>Ответ VEKA:</b> ${r.reply}</div>` : ''}
+                    
+                    <div class="city-label">${r.city}</div>
+                    <div class="actions">
+                        <button class="btn-reply" onclick="openReply(${r.id})">Ответить</button>
+                        <button class="btn-del" onclick="deleteReview(${r.id})">Удалить</button>
+                    </div>
+                </div>
+            `;
+        });
+    }
+
+    // Добавление отзыва
+    document.getElementById('reviewForm').onsubmit = (e) => {
+        e.preventDefault();
+        const newR = {
+            id: Date.now(),
+            name: document.getElementById('uName').value,
+            city: document.getElementById('uCity').value,
+            partner: document.getElementById('uPartner').value,
+            date: document.getElementById('uDate').value,
+            text: document.getElementById('uText').value,
+            rating: 5,
+            reply: null
+        };
+        reviews.unshift(newR);
+        saveAndRender();
+        closeModals();
+        e.target.reset();
+    };
+
+    // Обратный ответ
+    function openReply(id) {
+        replyTargetId = id;
+        openModal('modalReply');
+    }
+
+    document.getElementById('saveReplyBtn').onclick = () => {
+        const msg = document.getElementById('replyMsg').value;
+        const idx = reviews.findIndex(r => r.id === replyTargetId);
+        if(idx !== -1) {
+            reviews[idx].reply = msg;
+            saveAndRender();
+            closeModals();
+            document.getElementById('replyMsg').value = '';
+        }
+    };
+
+    function deleteReview(id) {
+        if(confirm('Удалить отзыв навсегда?')) {
+            reviews = reviews.filter(r => r.id !== id);
+            saveAndRender();
+        }
+    }
+
+    function saveAndRender() {
+        localStorage.setItem('veka_pro_db', JSON.stringify(reviews));
+        render();
+    }
+
+    function openModal(id) { 
+        document.getElementById(id).style.display = 'flex'; 
+        if(id === 'modalAdd') document.getElementById('uDate').value = new Date().toLocaleDateString('ru-RU');
+    }
+    function closeModals() { document.querySelectorAll('.modal').forEach(m => m.style.display = 'none'); }
+
+    render();
+</script>
+  <footer class="main-footer">
+    <div class="footer-top-bar">
+        <div class="footer-container">
+            <span class="logo-text">VEKA — ведущий мировой производитель оконных систем</span>
+           <div class="social-icons">
+  <a href="#"><img src="images/whatsapp.png" alt="WhatsApp"></a>
+  <a href="#"><img src="images/social.png" alt="Instagram"></a>
+  <a href="#"><img src="images/facebook.png" alt="Facebook"></a>
+  <a href="#"><img src="images/telegram.png" alt="Telegram"></a>
+</div>
+        </div>
+    </div>
+
+    <div class="footer-container footer-content">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Окна</h4>
+                <ul>
+                    <li><a href="характристкаwindow.html">Простое окно</a></li>
+                    <li><a href="характристкаwindow.html">Энергоэффективное окно</a></li>
+                    <li><a href="характристкаwindow.html">Окно с солнцезащитой</a></li>
+                    <li><a href="характристкаwindow.html">Цветные пластиковые окна</a></li>
+                </ul>
+                <h4 class="mt-20">Комплектующие</h4>
+                <ul>
+                    <li><a href="#">Профильные системы VEKA</a></li>
+                    <li><a href="#">Фурнитура</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                         <h4 class="mt-20">Помощь покупателю</h4>
+                <ul>
+                    <li><a href="https://v0-veka-calculator.vercel.app/">Калькулятор</a></li>
+                    <li><a href="где купить.html">Где купить в Худжанде</a></li>
+                    <li><a href="otzivpok.html">Отзывы о партнерах</a></li>
+                     <li><a href="otziv.html">Отзывы покупателя</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Двери</h4>
+                <ul>
+                    <li><a href="kharakdoor.html">Входные двери</a></li>
+                    <li><a href="kharakdoor.html">Панорамные двери</a></li>
+                    <li><a href="kharakdoor.html">Порталы</a></li>
+                </ul>
+                <h4 class="mt-20">Где купить</h4>
+                <ul>
+                    <li><a href="где купить.html">Худжанд</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>О компании</h4>
+                <ul>
+                    <li><a href="about.html">Производство</a></li>
+                    <li><a href="about.html">Карьера</a></li>
+                    <li><a href="conatct.html">Контакты</a></li>
+                </ul>
+                <div class="contact-info">
+                    <a href="tel:+992920000070" class="phone">+992 (92) 000-00-70 <br>+992 (92)0000050 </a>
+                    <p class="sub-text">Круглосуточно, бесплатно</p>
+                    <button class="callback-btn">Заказать звонок</button>
+                   <p class="city-name">г. Худжанд</p>
+                   <p class="address">30-й микрорайон, рядом с Автодромом</p>
+                </div>
+            </div>
+        </div>
+     <div class="footer-bottom">
+        <div class="footer-container">
+            <p style="margin-left: 520px;  font-weight: bold; font-size: 15px;">© 2026 VEKA.tj</p>
+            <div class="bottom-links">
+                <a href="index.html " style="font-weight: bold; font-size: 15px;">Все сайты компании</a>
+                <a href="где купить.html"  style="font-weight: bold; font-size: 15px;">Карта сайта</a>
+            </div>
+        </div>
+    </div>
+</footer>
+</body>
+</html>
